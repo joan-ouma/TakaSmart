@@ -57,7 +57,7 @@ The architecture is designed for high availability and tamper-proof data logging
 
 5. Implementation Roadmap
 
-    - [ ] **Hardware Calibration**: Assemble the ESP32 and load cells, writing the C++ firmware to calibrate the HX711 amplifier for accurate metric readouts.
+    - [x] **Hardware Calibration**: Assemble the ESP32 and load cells, writing the C++ firmware to calibrate the HX711 amplifier for accurate metric readouts. *(Initialized)*
 
     - [x] **Backend Integration**: Develop the Go microservices on the Ubuntu environment, setting up the PostgreSQL schema to map collector IDs to their respective M-Pesa numbers. *(Initialized)*
 
