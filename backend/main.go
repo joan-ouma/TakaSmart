@@ -19,6 +19,10 @@ func main() {
 	}
 	defer db.Close()
 
+	if err := db.InitSchema(); err != nil {
+		log.Fatalf("Failed to initialize database schema: %v", err)
+	}
+
 	// Initialize MQTT Client
 	if err := mqtt.Connect(cfg); err != nil {
 		log.Printf("MQTT connection failed (continuing without MQTT): %v", err)
