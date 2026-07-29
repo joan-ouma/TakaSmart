@@ -30,3 +30,29 @@ func Close() error {
 	}
 	return nil
 }
+
+func InitSchema() error {
+	schema := `
+	CREATE TABLE IF NOT EXISTS waste_collectors (
+		id SERIAL PRIMARY KEY,
+		name VARCHAR(255) NOT NULL,
+		phone VARCHAR(50) NOT NULL,
+		created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+	);
+
+	CREATE TABLE IF NOT EXISTS payouts (
+		id SERIAL PRIMARY KEY,
+		collector_id INT REFERENCES waste_collectors(id),
+		weight NUMERIC NOT NULL,
+		material VARCHAR(100) NOT NULL,
+		amount NUMERIC NOT NULL,
+		status VARCHAR(50) NOT NULL,
+		created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+	);
+	`
+	_, err := DB.Exec(schema)
+	if err != nil {
+		return fmt.Errorf("failed to initialize database schema: %w", err)
+	}
+	return nil
+}
