@@ -3,6 +3,8 @@ package handlers
 import (
 	"encoding/json"
 	"net/http"
+	"github.com/joanouma/TakaSmart/backend/db"
+	"github.com/joanouma/TakaSmart/backend/models"
 )
 
 func HealthCheck(w http.ResponseWriter, r *http.Request) {
@@ -11,9 +13,18 @@ func HealthCheck(w http.ResponseWriter, r *http.Request) {
 }
 
 func GetPayouts(w http.ResponseWriter, r *http.Request) {
-	// Stub to return payouts for the dashboard
+	w.Header().Set("Content-Type", "application/json")
+	payouts, err := db.GetPayouts()
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Failed to fetch payouts"})
+		return
+	}
 	w.WriteHeader(http.StatusOK)
-	json.NewEncoder(w).Encode([]map[string]interface{}{})
+	if payouts == nil {
+		payouts = []models.Payout{} // prevent returning null
+	}
+	json.NewEncoder(w).Encode(payouts)
 }
 
 func GetCollectors(w http.ResponseWriter, r *http.Request) {
