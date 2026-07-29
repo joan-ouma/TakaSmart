@@ -28,7 +28,16 @@ func GetPayouts(w http.ResponseWriter, r *http.Request) {
 }
 
 func GetCollectors(w http.ResponseWriter, r *http.Request) {
-	// Stub to return collectors list
+	w.Header().Set("Content-Type", "application/json")
+	collectors, err := db.GetCollectors()
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Failed to fetch collectors"})
+		return
+	}
 	w.WriteHeader(http.StatusOK)
-	json.NewEncoder(w).Encode([]map[string]interface{}{})
+	if collectors == nil {
+		collectors = []models.WasteCollector{} // prevent returning null
+	}
+	json.NewEncoder(w).Encode(collectors)
 }
