@@ -56,3 +56,18 @@ func InitSchema() error {
 	}
 	return nil
 }
+
+func InsertCollector(name, phone string) error {
+	var exists bool
+	err := DB.QueryRow("SELECT EXISTS(SELECT 1 FROM waste_collectors WHERE phone = $1)", phone).Scan(&exists)
+	if err != nil {
+		return err
+	}
+	if !exists {
+		_, err = DB.Exec("INSERT INTO waste_collectors (name, phone) VALUES ($1, $2)", name, phone)
+		if err != nil {
+			return fmt.Errorf("failed to insert default collector: %w", err)
+		}
+	}
+	return nil
+}

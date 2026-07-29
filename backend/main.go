@@ -22,6 +22,9 @@ func main() {
 	if err := db.InitSchema(); err != nil {
 		log.Fatalf("Failed to initialize database schema: %v", err)
 	}
+	if err := db.InsertCollector("Default Collector", "254700000000"); err != nil {
+		log.Printf("Warning: Failed to insert default collector: %v", err)
+	}
 
 	// Initialize MQTT Client
 	if err := mqtt.Connect(cfg); err != nil {
