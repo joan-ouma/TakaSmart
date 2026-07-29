@@ -71,3 +71,32 @@ func InsertCollector(name, phone string) error {
 	}
 	return nil
 }
+
+func InsertPayout(payout models.Payout) error {
+	_, err := DB.Exec(
+		"INSERT INTO payouts (collector_id, weight, material, amount, status) VALUES ($1, $2, $3, $4, $5)",
+		payout.CollectorID, payout.Weight, payout.Material, payout.Amount, payout.Status,
+	)
+	if err != nil {
+		return fmt.Errorf("failed to insert payout: %w", err)
+	}
+	return nil
+}
+
+func GetPayouts() ([]models.Payout, error) {
+	rows, err := DB.Query("SELECT id, collector_id, weight, material, amount, status, created_at FROM payouts ORDER BY created_at DESC")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var payouts []models.Payout
+	for rows.Next() {
+		var p models.Payout
+		if err := rows.Scan(&p.ID, &p.CollectorID, &p.Weight, &p.Material, &p.Amount, &p.Status, &p.CreatedAt); err != nil {
+			return nil, err
+		}
+		payouts = append(payouts, p)
+	}
+	return payouts, nil
+}
