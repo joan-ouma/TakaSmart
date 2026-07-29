@@ -100,3 +100,21 @@ func GetPayouts() ([]models.Payout, error) {
 	}
 	return payouts, nil
 }
+
+func GetCollectors() ([]models.WasteCollector, error) {
+	rows, err := DB.Query("SELECT id, name, phone, created_at FROM waste_collectors ORDER BY created_at DESC")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var collectors []models.WasteCollector
+	for rows.Next() {
+		var c models.WasteCollector
+		if err := rows.Scan(&c.ID, &c.Name, &c.Phone, &c.CreatedAt); err != nil {
+			return nil, err
+		}
+		collectors = append(collectors, c)
+	}
+	return collectors, nil
+}
