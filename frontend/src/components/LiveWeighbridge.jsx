@@ -1,25 +1,44 @@
 import React, { useState, useEffect } from 'react';
+import mqtt from 'mqtt';
 
 const LiveWeighbridge = () => {
   const [liveWeight, setLiveWeight] = useState(0.0);
+  const [isConnected, setIsConnected] = useState(false);
 
-  // Simulate live data from ESP32 MQTT stream
   useEffect(() => {
-    const interval = setInterval(() => {
-      // Fluctuate weight between 0 and 5.5 kg to simulate placing items
-      const newWeight = Math.random() > 0.3 ? (Math.random() * 5).toFixed(2) : 0.00;
-      setLiveWeight(newWeight);
-    }, 1500);
-    return () => clearInterval(interval);
-  }, []);
+    // Assuming the MQTT broker is configured to accept WebSockets on port 9001
+    const client = mqtt.connect('ws://localhost:9001');
 
-  const handlePayout = () => {
-    alert(`Initiating payout for ${liveWeight} kg...`);
-  };
+    client.on('connect', () => {
+      console.log('Connected to MQTT broker via WS');
+      setIsConnected(true);
+      client.subscribe('weighbridge/weight');
+    });
+
+    client.on('message', (topic, message) => {
+      if (topic === 'weighbridge/weight') {
+        const weight = parseFloat(message.toString());
+        if (!isNaN(weight)) {
+          setLiveWeight(weight.toFixed(2));
+        }
+      }
+    });
+
+    return () => {
+      if (client) {
+        client.end();
+      }
+    };
+  }, []);
 
   return (
     <div className="glass-panel" style={{ padding: '2rem', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1.5rem', gridColumn: '1 / -1' }}>
-      <h3 style={{ alignSelf: 'flex-start', margin: 0, fontSize: '1.25rem' }}>Live Scale Feed: Node #1</h3>
+      <h3 style={{ alignSelf: 'flex-start', margin: 0, fontSize: '1.25rem' }}>
+        Live Scale Feed: Node #1 
+        <span style={{ fontSize: '0.8rem', marginLeft: '10px', color: isConnected ? '#00ff88' : '#ff4444' }}>
+          {isConnected ? '● Connected' : '○ Disconnected'}
+        </span>
+      </h3>
       
       <div style={{ 
         width: '250px', 
@@ -41,24 +60,9 @@ const LiveWeighbridge = () => {
         </div>
       </div>
 
-      <button 
-        onClick={handlePayout}
-        disabled={liveWeight <= 0}
-        style={{
-          background: liveWeight > 0 ? 'var(--accent-gradient)' : 'rgba(255,255,255,0.1)',
-          color: liveWeight > 0 ? '#000' : 'var(--text-secondary)',
-          border: 'none',
-          padding: '1rem 2.5rem',
-          borderRadius: '30px',
-          fontSize: '1.1rem',
-          fontWeight: 700,
-          cursor: liveWeight > 0 ? 'pointer' : 'not-allowed',
-          transition: 'all 0.2s',
-          marginTop: '1rem'
-        }}
-      >
-        Process Payout
-      </button>
+      <div style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '1rem', textAlign: 'center' }}>
+        Payouts are processed automatically by the edge node.
+      </div>
     </div>
   );
 };
