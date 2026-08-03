@@ -44,7 +44,7 @@ The architecture is designed for high availability and tamper-proof data logging
 
 - **Hardware**: C++, ESP32, HX711, Load Cells
 - **Backend**: Golang, MQTT, PostgreSQL, Safaricom Daraja API
-- **Frontend**: React, Next.js, Tailwind CSS
+- **Frontend**: React, Vite, Tailwind CSS
 - **Deployment**: Docker, Ubuntu Linux
 
 ## 🗺️ Implementation Roadmap
@@ -52,7 +52,8 @@ The architecture is designed for high availability and tamper-proof data logging
 - [x] **Hardware Calibration**: Assemble the ESP32 and load cells, writing the C++ firmware to calibrate the HX711 amplifier for accurate metric readouts.
 - [x] **Backend Integration**: Develop the Go microservices on the Ubuntu environment, setting up the PostgreSQL schema to map collector IDs to their respective M-Pesa numbers.
 - [x] **Financial Sandbox**: Integrate and test the Safaricom Daraja B2C API within the developer sandbox to simulate automated payouts based on weight thresholds.
-- [ ] **Frontend & Deployment**: Finalize the Next.js admin dashboard and containerize the entire platform using Docker for live deployment.
+- [x] **Frontend Dashboard**: Finalize the React/Vite admin dashboard and connect it to the live backend API and MQTT broker.
+- [ ] **Deployment**: Containerize the entire platform using Docker for live deployment.
 
 ## 🚀 Getting Started
 
