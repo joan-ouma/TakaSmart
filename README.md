@@ -22,3 +22,20 @@ TakaSmart is an IoT-enabled weighbridge system designed to bridge the digital in
 - **Algorithmic Valuation**: Cloud backend instantly calculates the payout value based on real-time market prices for specific material grades.
 - **Instant M-Pesa Payout**: Automatically triggers a Safaricom Daraja B2C API call, depositing funds directly into the waste collector's M-Pesa account.
 - **Traceability & Reporting**: Provides recycling center managers with a live dashboard to monitor total daily tonnage, track funds, and generate automated ESG compliance reports.
+
+## 🏗️ System Architecture
+
+The architecture is designed for high availability and tamper-proof data logging, combining edge computing with highly concurrent cloud microservices.
+
+### 1. Hardware Edge
+- **Microcontroller**: ESP32 module for robust processing and reliable Wi-Fi/Bluetooth data transmission.
+- **Sensors**: Industrial-grade Load Cells connected to HX711 Amplifiers to measure physical weight.
+- **User Interface**: LCD/OLED display attached to the ESP32 showing registered weight and calculated payout amount in real-time.
+
+### 2. Backend Infrastructure
+- **Microservices**: Go-based services handle core logic. An MQTT worker continuously ingests payloads from the ESP32, while a decoupled financial worker manages Daraja B2C API calls.
+- **Event Pipeline**: MQTT broker securely routes weight telemetry from the ESP32 up to the server.
+- **Database**: PostgreSQL serves as the immutable ledger for collector data, transaction history, and dynamic pricing tables.
+
+### 3. Frontend Dashboard
+- **User Interface**: A fast, responsive web portal providing a live dashboard for monitoring operations.
