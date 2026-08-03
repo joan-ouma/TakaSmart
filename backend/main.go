@@ -48,10 +48,10 @@ func main() {
 		log.Printf("MQTT connection failed (continuing without MQTT): %v", err)
 	}
 
-	// Setup HTTP Server Routes
-	http.HandleFunc("/api/health", handlers.HealthCheck)
-	http.HandleFunc("/api/payouts", handlers.GetPayouts)
-	http.HandleFunc("/api/collectors", handlers.GetCollectors)
+	// Setup HTTP Server Routes with CORS middleware
+	http.HandleFunc("/api/health", corsMiddleware(handlers.HealthCheck))
+	http.HandleFunc("/api/payouts", corsMiddleware(handlers.GetPayouts))
+	http.HandleFunc("/api/collectors", corsMiddleware(handlers.GetCollectors))
 
 	fmt.Printf("TakaSmart Backend running on port %s\n", cfg.Port)
 	if err := http.ListenAndServe(":"+cfg.Port, nil); err != nil {
