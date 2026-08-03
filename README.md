@@ -15,3 +15,10 @@ TakaSmart is an IoT-enabled weighbridge system designed to bridge the digital in
 - [License](#license)
 
 ---
+
+## ✨ Features
+
+- **Automated Weight Logging**: Smart weighbridge automatically registers exact weight without human intervention using Load Cells and HX711 Amplifiers.
+- **Algorithmic Valuation**: Cloud backend instantly calculates the payout value based on real-time market prices for specific material grades.
+- **Instant M-Pesa Payout**: Automatically triggers a Safaricom Daraja B2C API call, depositing funds directly into the waste collector's M-Pesa account.
+- **Traceability & Reporting**: Provides recycling center managers with a live dashboard to monitor total daily tonnage, track funds, and generate automated ESG compliance reports.
