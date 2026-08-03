@@ -39,3 +39,10 @@ The architecture is designed for high availability and tamper-proof data logging
 
 ### 3. Frontend Dashboard
 - **User Interface**: A fast, responsive web portal providing a live dashboard for monitoring operations.
+
+## 💻 Tech Stack
+
+- **Hardware**: C++, ESP32, HX711, Load Cells
+- **Backend**: Golang, MQTT, PostgreSQL, Safaricom Daraja API
+- **Frontend**: React, Next.js, Tailwind CSS
+- **Deployment**: Docker, Ubuntu Linux
