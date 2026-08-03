@@ -8,9 +8,9 @@ function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   
   const [stats, setStats] = useState({
-    totalWaste: 1245.8,
-    totalPayout: 5420.50,
-    activeNodes: 12
+    totalWaste: 0,
+    totalPayout: 0,
+    activeNodes: 1
   });
 
   const [transactions, setTransactions] = useState([
@@ -28,7 +28,15 @@ function App() {
         if (!response.ok) throw new Error('Network response was not ok');
         const data = await response.json();
         
-        // TODO: Calculate stats
+        // Calculate stats
+        const totalW = data.reduce((sum, tx) => sum + tx.weight, 0);
+        const totalP = data.reduce((sum, tx) => sum + tx.amount, 0);
+        
+        setStats({
+          totalWaste: totalW,
+          totalPayout: totalP,
+          activeNodes: 1 // Single active node (ESP32)
+        });
         
         // TODO: Update transactions
       } catch (error) {
