@@ -13,8 +13,8 @@ const TransactionsTable = ({ transactions }) => {
         </div>
         {transactions.map(tx => (
           <div key={tx.id} className="transaction-item">
-            <div className="tx-id">{tx.id}</div>
-            <div>{tx.user}</div>
+            <div className="tx-id">TX-{tx.id}</div>
+            <div>Collector #{tx.collector_id}</div>
             <div className="tx-amount">
               {tx.amount} <span style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>→</span> <span className="tx-payout">{tx.payout} TKA</span>
             </div>
