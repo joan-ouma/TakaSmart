@@ -16,7 +16,7 @@ const TransactionsTable = ({ transactions }) => {
             <div className="tx-id">TX-{tx.id}</div>
             <div>Collector #{tx.collector_id}</div>
             <div className="tx-amount">
-              {tx.amount} <span style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>→</span> <span className="tx-payout">{tx.payout} TKA</span>
+              {tx.weight.toFixed(2)} <span style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>→</span> <span className="tx-payout">{tx.amount.toFixed(2)} TKA</span>
             </div>
             <div>
               <div className={`tx-status ${tx.status}`}>{tx.status.toUpperCase()}</div>
