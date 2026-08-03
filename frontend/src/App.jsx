@@ -13,12 +13,7 @@ function App() {
     activeNodes: 1
   });
 
-  const [transactions, setTransactions] = useState([
-    { id: 'TX-9938-A', user: 'User 402', amount: '45.2', payout: '180.80', status: 'completed' },
-    { id: 'TX-9939-B', user: 'User 119', amount: '12.5', payout: '50.00', status: 'completed' },
-    { id: 'TX-9940-C', user: 'User 882', amount: '105.0', payout: '420.00', status: 'pending' },
-    { id: 'TX-9941-D', user: 'User 334', amount: '8.4', payout: '33.60', status: 'completed' }
-  ]);
+  const [transactions, setTransactions] = useState([]);
 
   // Simulate real-time updates for the overall stats
   useEffect(() => {
@@ -38,7 +33,9 @@ function App() {
           activeNodes: 1 // Single active node (ESP32)
         });
         
-        // TODO: Update transactions
+        // Reverse array to show newest first, take top 10
+        const latestTx = [...data].reverse().slice(0, 10);
+        setTransactions(latestTx);
       } catch (error) {
         console.error('Failed to fetch payouts:', error);
       }
