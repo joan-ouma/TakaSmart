@@ -22,13 +22,22 @@ function App() {
 
   // Simulate real-time updates for the overall stats
   useEffect(() => {
-    const interval = setInterval(() => {
-      setStats(prev => ({
-        ...prev,
-        totalWaste: +(prev.totalWaste + Math.random() * 2).toFixed(1),
-        totalPayout: +(prev.totalPayout + Math.random() * 8).toFixed(2)
-      }));
-    }, 5000);
+    const fetchData = async () => {
+      try {
+        const response = await fetch('http://localhost:8080/api/payouts');
+        if (!response.ok) throw new Error('Network response was not ok');
+        const data = await response.json();
+        
+        // TODO: Calculate stats
+        
+        // TODO: Update transactions
+      } catch (error) {
+        console.error('Failed to fetch payouts:', error);
+      }
+    };
+
+    fetchData(); // Initial fetch
+    const interval = setInterval(fetchData, 5000); // Poll every 5s
     return () => clearInterval(interval);
   }, []);
 
