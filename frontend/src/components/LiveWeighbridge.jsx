@@ -7,7 +7,8 @@ const LiveWeighbridge = () => {
 
   useEffect(() => {
     // Assuming the MQTT broker is configured to accept WebSockets on port 9001
-    const client = mqtt.connect('ws://localhost:9001');
+    const mqttUrl = import.meta.env.VITE_MQTT_URL || 'ws://localhost:9001';
+    const client = mqtt.connect(mqttUrl);
 
     client.on('connect', () => {
       console.log('Connected to MQTT broker via WS');
