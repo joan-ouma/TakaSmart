@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"fmt"
 	"github.com/joanouma/TakaSmart/backend/config"
+	"github.com/joanouma/TakaSmart/backend/models"
 	_ "github.com/lib/pq"
 )
 
