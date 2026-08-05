@@ -6,6 +6,7 @@ import { Sidebar, Header, StatCard, TransactionsTable, LiveWeighbridge } from '.
 
 function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [activePage, setActivePage] = useState('Dashboard');
   
   const [stats, setStats] = useState({
     totalWaste: 0,
@@ -49,37 +50,72 @@ function App() {
 
   return (
     <>
-      <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
+      <Sidebar 
+        isOpen={isSidebarOpen} 
+        onClose={() => setIsSidebarOpen(false)} 
+        activePage={activePage}
+        setActivePage={setActivePage}
+      />
       
       <main className="main-content">
         <Header onMenuClick={() => setIsSidebarOpen(true)} />
 
-        <div className="dashboard-grid">
-          <StatCard 
-            title="Total Waste Processed" 
-            value={stats.totalWaste.toLocaleString()} 
-            unit="kg" 
-            trend="12" 
-            trendDirection="up" 
-          />
-          <StatCard 
-            title="Total Value Distributed" 
-            value={stats.totalPayout.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} 
-            unit="TKA" 
-            trend="8" 
-            trendDirection="up" 
-          />
-          <StatCard 
-            title="Active Weighbridges" 
-            value={stats.activeNodes} 
-            unit="nodes" 
-            subtitle="100% operational uptime"
-          />
-          
-          <LiveWeighbridge />
+        {activePage === 'Dashboard' && (
+          <div className="dashboard-grid">
+            <StatCard 
+              title="Total Waste Processed" 
+              value={stats.totalWaste.toLocaleString()} 
+              unit="kg" 
+              trend="12" 
+              trendDirection="up" 
+            />
+            <StatCard 
+              title="Total Value Distributed" 
+              value={stats.totalPayout.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} 
+              unit="TKA" 
+              trend="8" 
+              trendDirection="up" 
+            />
+            <StatCard 
+              title="Active Weighbridges" 
+              value={stats.activeNodes} 
+              unit="nodes" 
+              subtitle="100% operational uptime"
+            />
+            
+            <LiveWeighbridge />
 
-          <TransactionsTable transactions={transactions} />
-        </div>
+            <TransactionsTable transactions={transactions} />
+          </div>
+        )}
+
+        {activePage === 'Weighbridges' && (
+          <div className="glass-panel" style={{ padding: '2rem', marginTop: '2rem', textAlign: 'center' }}>
+            <h2>Weighbridges Module</h2>
+            <p style={{ color: 'var(--text-secondary)' }}>This module is currently under development.</p>
+          </div>
+        )}
+
+        {activePage === 'Payouts' && (
+          <div className="glass-panel" style={{ padding: '2rem', marginTop: '2rem', textAlign: 'center' }}>
+            <h2>Payouts Module</h2>
+            <p style={{ color: 'var(--text-secondary)' }}>This module is currently under development.</p>
+          </div>
+        )}
+
+        {activePage === 'Users' && (
+          <div className="glass-panel" style={{ padding: '2rem', marginTop: '2rem', textAlign: 'center' }}>
+            <h2>Users Management</h2>
+            <p style={{ color: 'var(--text-secondary)' }}>This module is currently under development.</p>
+          </div>
+        )}
+
+        {activePage === 'Settings' && (
+          <div className="glass-panel" style={{ padding: '2rem', marginTop: '2rem', textAlign: 'center' }}>
+            <h2>System Settings</h2>
+            <p style={{ color: 'var(--text-secondary)' }}>This module is currently under development.</p>
+          </div>
+        )}
       </main>
     </>
   );

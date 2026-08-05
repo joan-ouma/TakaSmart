@@ -1,6 +1,14 @@
 import React from 'react';
 
-const Sidebar = ({ isOpen, onClose }) => {
+const Sidebar = ({ isOpen, onClose, activePage, setActivePage }) => {
+  const navItems = [
+    { id: 'Dashboard', icon: '📊' },
+    { id: 'Weighbridges', icon: '⚖️' },
+    { id: 'Payouts', icon: '💰' },
+    { id: 'Users', icon: '👥' },
+    { id: 'Settings', icon: '⚙️' }
+  ];
+
   return (
     <>
       {/* Overlay for clicking outside to close */}
@@ -18,21 +26,19 @@ const Sidebar = ({ isOpen, onClose }) => {
           </button>
         </div>
         <nav className="sidebar-nav">
-          <div className="nav-item active">
-            <span>📊</span> Dashboard
-          </div>
-          <div className="nav-item">
-            <span>⚖️</span> Weighbridges
-          </div>
-          <div className="nav-item">
-            <span>💰</span> Payouts
-          </div>
-          <div className="nav-item">
-            <span>👥</span> Users
-          </div>
-          <div className="nav-item">
-            <span>⚙️</span> Settings
-          </div>
+          {navItems.map(item => (
+            <div 
+              key={item.id}
+              className={`nav-item ${activePage === item.id ? 'active' : ''}`}
+              onClick={() => {
+                setActivePage(item.id);
+                // Optionally close sidebar on mobile after clicking
+                if (window.innerWidth <= 768) onClose();
+              }}
+            >
+              <span>{item.icon}</span> {item.id}
+            </div>
+          ))}
         </nav>
         <div style={{ marginTop: 'auto' }}>
           <div className="nav-item">
