@@ -53,7 +53,7 @@ The architecture is designed for high availability and tamper-proof data logging
 - [x] **Backend Integration**: Develop the Go microservices on the Ubuntu environment, setting up the PostgreSQL schema to map collector IDs to their respective M-Pesa numbers.
 - [x] **Financial Sandbox**: Integrate and test the Safaricom Daraja B2C API within the developer sandbox to simulate automated payouts based on weight thresholds.
 - [x] **Frontend Dashboard**: Finalize the React/Vite admin dashboard and connect it to the live backend API and MQTT broker.
-- [ ] **Deployment**: Containerize the entire platform using Docker for live deployment.
+- [x] **Deployment**: Containerize the entire platform using Docker for live deployment.
 
 ## 🚀 Getting Started
 
