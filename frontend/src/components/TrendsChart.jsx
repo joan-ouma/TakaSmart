@@ -11,6 +11,23 @@ const data = [
   { name: 'Sun', waste: 3490, payout: 4300 },
 ];
 
+const CustomTooltip = ({ active, payload, label }) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="chart-tooltip glass-panel" style={{ padding: '1rem', border: '1px solid rgba(255,255,255,0.1)' }}>
+        <p style={{ fontWeight: 600, marginBottom: '0.5rem', color: 'var(--text-primary)' }}>{label}</p>
+        <p style={{ color: '#00ff88', fontSize: '0.875rem' }}>
+          Waste: {payload[0].value} kg
+        </p>
+        <p style={{ color: '#00b8ff', fontSize: '0.875rem' }}>
+          Payout: {payload[1].value} TKA
+        </p>
+      </div>
+    );
+  }
+  return null;
+};
+
 const TrendsChart = () => {
   return null;
 };
