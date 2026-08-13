@@ -4,3 +4,4 @@ export { default as StatCard } from './StatCard';
 export { default as TransactionsTable } from './TransactionsTable';
 export { default as LiveWeighbridge } from './LiveWeighbridge';
 export { default as Weighbridges } from './Weighbridges';
+export { default as TrendsChart } from './TrendsChart';
