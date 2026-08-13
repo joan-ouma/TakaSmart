@@ -355,6 +355,16 @@ body {
   border: 1px solid rgba(255, 204, 0, 0.2);
 }
 
+/* --- MODULES & CARDS --- */
+.module-container { display: flex; flex-direction: column; gap: 2rem; width: 100%; }
+.module-header { padding: 1rem 0; }
+.primary-btn { background: var(--accent-color); color: #000; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 15px rgba(0, 255, 136, 0.2); }
+.primary-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 255, 136, 0.4); }
+.action-btn { background: rgba(255, 255, 255, 0.05); color: var(--text-primary); border: 1px solid var(--panel-border); padding: 0.5rem 1rem; border-radius: 6px; font-weight: 500; cursor: pointer; transition: all 0.2s; flex: 1; }
+.action-btn:hover { background: rgba(255, 255, 255, 0.1); }
+.action-btn.danger { color: var(--danger-color); border-color: rgba(255, 51, 102, 0.3); }
+.action-btn.danger:hover { background: rgba(255, 51, 102, 0.1); }
+
 /* --- RESPONSIVE DESIGN --- */
 
 @media (max-width: 768px) {
