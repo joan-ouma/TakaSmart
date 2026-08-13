@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import './index.css';
 
 // Components
-import { Sidebar, Header, StatCard, TransactionsTable, LiveWeighbridge, Weighbridges } from './components';
+import { Sidebar, Header, StatCard, TransactionsTable, LiveWeighbridge, Weighbridges, TrendsChart } from './components';
 
 function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -84,6 +84,10 @@ function App() {
             />
             
             <LiveWeighbridge />
+
+            <div style={{ gridColumn: '1 / -1' }}>
+              <TrendsChart />
+            </div>
 
             <TransactionsTable transactions={transactions} />
           </div>
