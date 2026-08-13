@@ -354,3 +354,22 @@ body {
   color: var(--warning-color);
   border: 1px solid rgba(255, 204, 0, 0.2);
 }
+
+/* --- RESPONSIVE DESIGN --- */
+
+@media (max-width: 768px) {
+  #root {
+    padding: 1rem 0.5rem;
+  }
+  
+  .app-header {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border-radius: 12px;
+  }
+
+  .header-left {
+    gap: 1rem;
+    min-width: 0;
+  }
+}
