@@ -34,6 +34,21 @@ const CustomTooltip = ({ active, payload, label }) => {
         </p>
       </div>
       <div style={{ width: '100%', height: 350 }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <AreaChart data={data} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+            <defs>
+              <linearGradient id="colorWaste" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#00ff88" stopOpacity={0.8}/>
+                <stop offset="95%" stopColor="#00ff88" stopOpacity={0}/>
+              </linearGradient>
+              <linearGradient id="colorPayout" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#00b8ff" stopOpacity={0.8}/>
+                <stop offset="95%" stopColor="#00b8ff" stopOpacity={0}/>
+              </linearGradient>
+            </defs>
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+          </AreaChart>
+        </ResponsiveContainer>
       </div>
     </div>
   );
@@ -49,6 +64,21 @@ const TrendsChart = () => {
         </p>
       </div>
       <div style={{ width: '100%', height: 350 }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <AreaChart data={data} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+            <defs>
+              <linearGradient id="colorWaste" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#00ff88" stopOpacity={0.8}/>
+                <stop offset="95%" stopColor="#00ff88" stopOpacity={0}/>
+              </linearGradient>
+              <linearGradient id="colorPayout" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#00b8ff" stopOpacity={0.8}/>
+                <stop offset="95%" stopColor="#00b8ff" stopOpacity={0}/>
+              </linearGradient>
+            </defs>
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+          </AreaChart>
+        </ResponsiveContainer>
       </div>
     </div>
   );
