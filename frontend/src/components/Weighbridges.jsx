@@ -16,6 +16,13 @@ const Weighbridges = () => {
 
   return (
     <div className="module-container">
+      <div className="module-header flex-between">
+        <div>
+          <h2>Weighbridges Module</h2>
+          <p style={{ color: 'var(--text-secondary)' }}>Live view of all connected IoT scale nodes</p>
+        </div>
+        <button className="primary-btn">Add New Node</button>
+      </div>
     </div>
   );
 };
