@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import './index.css';
 
 // Components
-import { Sidebar, Header, StatCard, TransactionsTable, LiveWeighbridge } from './components';
+import { Sidebar, Header, StatCard, TransactionsTable, LiveWeighbridge, Weighbridges } from './components';
 
 function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -90,10 +90,7 @@ function App() {
         )}
 
         {activePage === 'Weighbridges' && (
-          <div className="glass-panel" style={{ padding: '2rem', marginTop: '2rem', textAlign: 'center' }}>
-            <h2>Weighbridges Module</h2>
-            <p style={{ color: 'var(--text-secondary)' }}>This module is currently under development.</p>
-          </div>
+          <Weighbridges />
         )}
 
         {activePage === 'Payouts' && (
