@@ -25,10 +25,32 @@ const CustomTooltip = ({ active, payload, label }) => {
       </div>
     );
   }
-  return null;
+  return (
+    <div className="chart-panel glass-panel" style={{ marginTop: '2rem', padding: '1.5rem' }}>
+      <div style={{ marginBottom: '1.5rem' }}>
+        <h3 style={{ fontSize: '1.25rem', color: 'var(--text-primary)' }}>Network Trends (Last 7 Days)</h3>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginTop: '0.25rem' }}>
+          Total waste processed and tokens distributed
+        </p>
+      </div>
+      <div style={{ width: '100%', height: 350 }}>
+      </div>
+    </div>
+  );
 };
 
 const TrendsChart = () => {
-  return null;
+  return (
+    <div className="chart-panel glass-panel" style={{ marginTop: '2rem', padding: '1.5rem' }}>
+      <div style={{ marginBottom: '1.5rem' }}>
+        <h3 style={{ fontSize: '1.25rem', color: 'var(--text-primary)' }}>Network Trends (Last 7 Days)</h3>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginTop: '0.25rem' }}>
+          Total waste processed and tokens distributed
+        </p>
+      </div>
+      <div style={{ width: '100%', height: 350 }}>
+      </div>
+    </div>
+  );
 };
 export default TrendsChart;
