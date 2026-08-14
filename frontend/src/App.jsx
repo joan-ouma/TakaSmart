@@ -19,6 +19,20 @@ function App() {
   const [transactions, setTransactions] = useState([]);
   const prevTxCountRef = useRef(0);
 
+
+  // Welcome Toast on Mount
+  useEffect(() => {
+    toast.info("Welcome to TakaSmart! Systems are online.", {
+      position: "top-right",
+      autoClose: 3000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      theme: "dark",
+    });
+  }, []);
+
   // Simulate real-time updates for the overall stats
   useEffect(() => {
     const fetchData = async () => {
