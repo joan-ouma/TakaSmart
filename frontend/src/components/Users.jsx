@@ -33,6 +33,20 @@ const Users = () => {
 
   return (
     <div className="module-container">
+      <div className="module-header flex-between">
+        <div>
+          <h2 className="text-gradient" style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>Users Management</h2>
+          <p style={{ color: 'var(--text-secondary)' }}>Manage node operators, view activity, and track waste contributions.</p>
+        </div>
+        <button 
+          className="primary-btn" 
+          onClick={handleInviteUser}
+          disabled={isInviting}
+          style={{ opacity: isInviting ? 0.7 : 1 }}
+        >
+          {isInviting ? 'Sending Invite...' : '+ Invite New Operator'}
+        </button>
+      </div>
     </div>
   );
 };
