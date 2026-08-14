@@ -18,6 +18,15 @@ const Users = () => {
   const totalWaste = users.reduce((sum, u) => sum + u.waste, 0);
   const avgWaste = users.length > 0 ? (totalWaste / users.length).toFixed(1) : 0;
 
+  const handleInviteUser = () => {
+    setIsInviting(true);
+    
+    // Simulate API delay for sending invite
+    setTimeout(() => {
+      setIsInviting(false);
+    }, 1500);
+  };
+
   return (
     <div className="module-container">
     </div>
