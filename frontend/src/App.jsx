@@ -55,7 +55,10 @@ function App() {
         // Trigger notification if new transactions are added
         if (prevTxCountRef.current > 0 && data.length > prevTxCountRef.current) {
           const latest = data[data.length - 1];
-          // toast placeholder
+          toast.success(`New payout processed! ${latest.amount} TKA sent.`, {
+            position: "bottom-right",
+            theme: "dark",
+          });
         }
         prevTxCountRef.current = data.length;
         
