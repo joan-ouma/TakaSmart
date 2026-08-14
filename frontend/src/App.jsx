@@ -19,7 +19,6 @@ function App() {
   const [transactions, setTransactions] = useState([]);
   const prevTxCountRef = useRef(0);
 
-
   // Welcome Toast on Mount
   useEffect(() => {
     toast.info("Welcome to TakaSmart! Systems are online.", {
