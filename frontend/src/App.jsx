@@ -77,6 +77,7 @@ function App() {
 
   return (
     <>
+      <ToastContainer toastClassName="glass-toast" />
       <Sidebar 
         isOpen={isSidebarOpen} 
         onClose={() => setIsSidebarOpen(false)} 
