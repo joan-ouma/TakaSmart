@@ -50,6 +50,29 @@ const Payouts = () => {
           {isProcessing ? 'Processing...' : 'Process Pending Payouts'}
         </button>
       </div>
+
+      <div className="dashboard-grid" style={{ marginBottom: '1rem' }}>
+        <StatCard 
+          title="Total TKA Distributed" 
+          value="1,245,800" 
+          unit="TKA" 
+          trend="5" 
+          trendDirection="up" 
+        />
+        <StatCard 
+          title="Tokens in Queue" 
+          value={totalPendingTKA.toFixed(1)} 
+          unit="TKA" 
+          trend="12" 
+          trendDirection="down" 
+        />
+        <StatCard 
+          title="Next Auto-Batch Run" 
+          value="04:15:00" 
+          unit="hrs" 
+          subtitle="Scheduled for 12:00 UTC"
+        />
+      </div>
     </div>
   );
 };
