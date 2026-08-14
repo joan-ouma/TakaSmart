@@ -10,6 +10,11 @@ const mockQueue = [
 ];
 
 const Payouts = () => {
+  const [queue, setQueue] = useState(mockQueue);
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  const totalPendingTKA = queue.reduce((sum, item) => sum + item.amount, 0);
+
   return (
     <div className="module-container">
     </div>
