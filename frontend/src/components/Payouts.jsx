@@ -15,6 +15,20 @@ const Payouts = () => {
 
   const totalPendingTKA = queue.reduce((sum, item) => sum + item.amount, 0);
 
+  const handleProcessPayouts = () => {
+    if (queue.length === 0) {
+      return;
+    }
+
+    setIsProcessing(true);
+    
+    // Simulate backend processing delay
+    setTimeout(() => {
+      setQueue([]);
+      setIsProcessing(false);
+    }, 2000);
+  };
+
   return (
     <div className="module-container">
     </div>
