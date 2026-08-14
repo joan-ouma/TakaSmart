@@ -1,0 +1,19 @@
+import React, { useState } from 'react';
+import { toast } from 'react-toastify';
+import StatCard from './StatCard';
+
+const mockQueue = [
+  { id: 'TX-8821', user: 'wallet...3f9a', waste: 45.2, amount: 135.6, date: '10 mins ago' },
+  { id: 'TX-8822', user: 'wallet...7c2b', waste: 12.0, amount: 36.0, date: '25 mins ago' },
+  { id: 'TX-8823', user: 'wallet...1a9f', waste: 104.5, amount: 313.5, date: '1 hr ago' },
+  { id: 'TX-8824', user: 'wallet...9d4e', waste: 8.4, amount: 25.2, date: '2 hrs ago' },
+];
+
+const Payouts = () => {
+  return (
+    <div className="module-container">
+    </div>
+  );
+};
+
+export default Payouts;
