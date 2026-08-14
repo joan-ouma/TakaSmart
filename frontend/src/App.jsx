@@ -52,6 +52,13 @@ function App() {
           activeNodes: 1 // Single active node (ESP32)
         });
         
+        // Trigger notification if new transactions are added
+        if (prevTxCountRef.current > 0 && data.length > prevTxCountRef.current) {
+          const latest = data[data.length - 1];
+          // toast placeholder
+        }
+        prevTxCountRef.current = data.length;
+        
         // Reverse array to show newest first, take top 10
         const latestTx = [...data].reverse().slice(0, 10);
         setTransactions(latestTx);
