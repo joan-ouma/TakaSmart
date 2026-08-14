@@ -31,6 +31,15 @@ const Users = () => {
     }, 1500);
   };
 
+  const getStatusColor = (status) => {
+    switch(status) {
+      case 'Active': return 'var(--accent-color)';
+      case 'Suspended': return 'var(--danger-color)';
+      case 'Pending': return 'var(--warning-color)';
+      default: return 'var(--text-secondary)';
+    }
+  };
+
   return (
     <div className="module-container">
       <div className="module-header flex-between">
@@ -86,6 +95,17 @@ const Users = () => {
             <span>Total Waste Deposited</span>
             <span style={{ textAlign: 'right' }}>Status</span>
           </div>
+          
+          {users.map(user => (
+            <div key={user.id} className="transaction-item" style={{ gridTemplateColumns: '2fr 1.5fr 1.5fr 1fr' }}>
+              <span className="tx-id">{user.id} <br/><span style={{fontSize: '0.75rem', opacity: 0.7}}>{user.wallet}</span></span>
+              <span style={{ color: 'var(--text-secondary)' }}>{user.joined}</span>
+              <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{user.waste.toLocaleString()} kg</span>
+              <span style={{ textAlign: 'right', fontWeight: 600, color: getStatusColor(user.status) }}>
+                {user.status}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </div>
