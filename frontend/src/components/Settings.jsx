@@ -18,6 +18,15 @@ const Settings = () => {
     });
   };
 
+  const handleSave = () => {
+    setIsSaving(true);
+    
+    // Simulate API delay
+    setTimeout(() => {
+      setIsSaving(false);
+    }, 1500);
+  };
+
   return (
     <div className="module-container">
     </div>
