@@ -49,6 +49,36 @@ const Settings = () => {
       </div>
 
       <div className="dashboard-grid" style={{ alignItems: 'start' }}>
+        
+        {/* Protocol Parameters Card */}
+        <div className="glass-panel" style={{ padding: '2rem' }}>
+          <h3 style={{ marginBottom: '1.5rem', color: 'var(--text-primary)' }}>Protocol Parameters</h3>
+          
+          <div className="form-group">
+            <label className="form-label">Base TKA Reward Rate (TKA / kg)</label>
+            <input 
+              type="number" 
+              name="rewardRate"
+              className="glass-input" 
+              value={settings.rewardRate}
+              onChange={handleChange}
+              step="0.1"
+            />
+          </div>
+
+          <div className="form-group">
+            <label className="form-label">Minimum Payout Threshold (kg)</label>
+            <input 
+              type="number" 
+              name="minThreshold"
+              className="glass-input" 
+              value={settings.minThreshold}
+              onChange={handleChange}
+              step="1.0"
+            />
+          </div>
+        </div>
+        
       </div>
     </div>
   );
