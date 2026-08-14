@@ -4,7 +4,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import './index.css';
 
 // Components
-import { Sidebar, Header, StatCard, TransactionsTable, LiveWeighbridge, Weighbridges, TrendsChart } from './components';
+import { Sidebar, Header, StatCard, TransactionsTable, LiveWeighbridge, Weighbridges, TrendsChart, Payouts } from './components';
 
 function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -125,10 +125,7 @@ function App() {
         )}
 
         {activePage === 'Payouts' && (
-          <div className="glass-panel" style={{ padding: '2rem', marginTop: '2rem', textAlign: 'center' }}>
-            <h2>Payouts Module</h2>
-            <p style={{ color: 'var(--text-secondary)' }}>This module is currently under development.</p>
-          </div>
+          <Payouts />
         )}
 
         {activePage === 'Users' && (
