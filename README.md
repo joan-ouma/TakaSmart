@@ -1,4 +1,4 @@
-# TakaSmart ♻️
+# TakaSmart 
 
 **Decentralized Waste-to-Value Weighbridge and Automated Payout System**
 
@@ -6,7 +6,7 @@ TakaSmart is an IoT-enabled weighbridge system designed to bridge the digital in
 
 ---
 
-## 📖 Table of Contents
+## Table of Contents
 - [Features](#features)
 - [System Architecture](#system-architecture)
 - [Tech Stack](#tech-stack)
@@ -16,14 +16,14 @@ TakaSmart is an IoT-enabled weighbridge system designed to bridge the digital in
 
 ---
 
-## ✨ Features
+## Features
 
 - **Automated Weight Logging**: Smart weighbridge automatically registers exact weight without human intervention using Load Cells and HX711 Amplifiers.
 - **Algorithmic Valuation**: Cloud backend instantly calculates the payout value based on real-time market prices for specific material grades.
 - **Instant M-Pesa Payout**: Automatically triggers a Safaricom Daraja B2C API call, depositing funds directly into the waste collector's M-Pesa account.
 - **Traceability & Reporting**: Provides recycling center managers with a live dashboard to monitor total daily tonnage, track funds, and generate automated ESG compliance reports.
 
-## 🏗️ System Architecture
+##  System Architecture
 
 The architecture is designed for high availability and tamper-proof data logging, combining edge computing with highly concurrent cloud microservices.
 
@@ -40,14 +40,14 @@ The architecture is designed for high availability and tamper-proof data logging
 ### 3. Frontend Dashboard
 - **User Interface**: A fast, responsive web portal providing a live dashboard for monitoring operations.
 
-## 💻 Tech Stack
+## Tech Stack
 
 - **Hardware**: C++, ESP32, HX711, Load Cells
 - **Backend**: Golang, MQTT, PostgreSQL, Safaricom Daraja API
 - **Frontend**: React, Vite, Tailwind CSS
 - **Deployment**: Docker, Ubuntu Linux
 
-## 🗺️ Implementation Roadmap
+## Implementation Roadmap
 
 - [x] **Hardware Calibration**: Assemble the ESP32 and load cells, writing the C++ firmware to calibrate the HX711 amplifier for accurate metric readouts.
 - [x] **Backend Integration**: Develop the Go microservices on the Ubuntu environment, setting up the PostgreSQL schema to map collector IDs to their respective M-Pesa numbers.
@@ -55,10 +55,10 @@ The architecture is designed for high availability and tamper-proof data logging
 - [x] **Frontend Dashboard**: Finalize the React/Vite admin dashboard and connect it to the live backend API and MQTT broker.
 - [x] **Deployment**: Containerize the entire platform using Docker for live deployment.
 
-## 🚀 Getting Started
+##  Getting Started
 
 *(Instructions on how to set up the project locally will be added here as the project matures.)*
 
-## 📄 License
+##  License
 
 This project is licensed under the MIT License.
