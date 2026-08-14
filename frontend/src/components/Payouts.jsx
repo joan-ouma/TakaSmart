@@ -36,6 +36,20 @@ const Payouts = () => {
 
   return (
     <div className="module-container">
+      <div className="module-header flex-between">
+        <div>
+          <h2 className="text-gradient" style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>Payouts Management</h2>
+          <p style={{ color: 'var(--text-secondary)' }}>Monitor and process pending TKA token distributions.</p>
+        </div>
+        <button 
+          className="primary-btn" 
+          onClick={handleProcessPayouts}
+          disabled={isProcessing || queue.length === 0}
+          style={{ opacity: (isProcessing || queue.length === 0) ? 0.5 : 1 }}
+        >
+          {isProcessing ? 'Processing...' : 'Process Pending Payouts'}
+        </button>
+      </div>
     </div>
   );
 };
