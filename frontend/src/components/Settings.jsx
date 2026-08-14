@@ -10,6 +10,14 @@ const Settings = () => {
     maintenanceMode: false
   });
 
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setSettings({
+      ...settings,
+      [name]: type === 'checkbox' ? checked : value
+    });
+  };
+
   return (
     <div className="module-container">
     </div>
