@@ -11,6 +11,13 @@ const mockUsers = [
 ];
 
 const Users = () => {
+  const [users, setUsers] = useState(mockUsers);
+  const [isInviting, setIsInviting] = useState(false);
+
+  const activeUsersCount = users.filter(u => u.status === 'Active').length;
+  const totalWaste = users.reduce((sum, u) => sum + u.waste, 0);
+  const avgWaste = users.length > 0 ? (totalWaste / users.length).toFixed(1) : 0;
+
   return (
     <div className="module-container">
     </div>
