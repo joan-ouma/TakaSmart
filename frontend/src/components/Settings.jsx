@@ -78,6 +78,26 @@ const Settings = () => {
             />
           </div>
         </div>
+
+        {/* System Operations Card */}
+        <div className="glass-panel" style={{ padding: '2rem' }}>
+          <h3 style={{ marginBottom: '1.5rem', color: 'var(--text-primary)' }}>System Operations</h3>
+          
+          <div className="form-group">
+            <label className="form-label">Auto-Batch Schedule</label>
+            <select 
+              name="batchSchedule"
+              className="glass-input" 
+              value={settings.batchSchedule}
+              onChange={handleChange}
+            >
+              <option value="Hourly">Hourly</option>
+              <option value="Daily">Daily</option>
+              <option value="Weekly">Weekly</option>
+              <option value="Manual">Manual Trigger Only</option>
+            </select>
+          </div>
+        </div>
         
       </div>
     </div>
