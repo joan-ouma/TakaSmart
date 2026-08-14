@@ -47,6 +47,28 @@ const Users = () => {
           {isInviting ? 'Sending Invite...' : '+ Invite New Operator'}
         </button>
       </div>
+
+      <div className="dashboard-grid" style={{ marginBottom: '1rem' }}>
+        <StatCard 
+          title="Total Registered Users" 
+          value={users.length} 
+          unit="users" 
+          trend="2" 
+          trendDirection="up" 
+        />
+        <StatCard 
+          title="Active Users (30 Days)" 
+          value={activeUsersCount} 
+          unit="users" 
+          trend="0" 
+          trendDirection="up" 
+        />
+        <StatCard 
+          title="Average Waste per User" 
+          value={avgWaste} 
+          unit="kg" 
+        />
+      </div>
     </div>
   );
 };
