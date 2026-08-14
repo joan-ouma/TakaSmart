@@ -33,6 +33,23 @@ const Settings = () => {
 
   return (
     <div className="module-container">
+      <div className="module-header flex-between">
+        <div>
+          <h2 className="text-gradient" style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>System Settings</h2>
+          <p style={{ color: 'var(--text-secondary)' }}>Configure global protocol parameters and operational states.</p>
+        </div>
+        <button 
+          className="primary-btn" 
+          onClick={handleSave}
+          disabled={isSaving}
+          style={{ opacity: isSaving ? 0.7 : 1 }}
+        >
+          {isSaving ? 'Saving Changes...' : 'Save Configuration'}
+        </button>
+      </div>
+
+      <div className="dashboard-grid" style={{ alignItems: 'start' }}>
+      </div>
     </div>
   );
 };
