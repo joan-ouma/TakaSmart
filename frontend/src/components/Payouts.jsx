@@ -17,6 +17,7 @@ const Payouts = () => {
 
   const handleProcessPayouts = () => {
     if (queue.length === 0) {
+      toast.info("No pending payouts in the queue.", { theme: 'dark' });
       return;
     }
 
@@ -26,6 +27,10 @@ const Payouts = () => {
     setTimeout(() => {
       setQueue([]);
       setIsProcessing(false);
+      toast.success(`Successfully processed ${queue.length} payouts! (${totalPendingTKA.toFixed(1)} TKA distributed)`, {
+        position: 'bottom-right',
+        theme: 'dark'
+      });
     }, 2000);
   };
 
