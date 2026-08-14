@@ -24,6 +24,10 @@ const Users = () => {
     // Simulate API delay for sending invite
     setTimeout(() => {
       setIsInviting(false);
+      toast.success("Invitation link sent successfully to the new operator!", {
+        position: 'top-right',
+        theme: 'dark'
+      });
     }, 1500);
   };
 
