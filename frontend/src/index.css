@@ -355,6 +355,18 @@ body {
   border: 1px solid rgba(255, 204, 0, 0.2);
 }
 
+
+/* --- TOAST NOTIFICATIONS --- */
+.glass-toast {
+  background: rgba(22, 27, 40, 0.85) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid var(--panel-border) !important;
+  border-radius: 12px !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4) !important;
+}
+
 /* --- MODULES & CARDS --- */
 .module-container {
   display: flex;
