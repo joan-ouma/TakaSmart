@@ -69,6 +69,25 @@ const Users = () => {
           unit="kg" 
         />
       </div>
+
+      <div className="glass-panel transactions-panel">
+        <div className="flex-between" style={{ marginBottom: '1.5rem' }}>
+          <h3>User Directory</h3>
+          <span className="status-badge">
+            <div className="glow-dot" style={{ backgroundColor: 'var(--info-color)' }}></div>
+            {users.length} Records
+          </span>
+        </div>
+        
+        <div className="transaction-list">
+          <div className="transaction-item" style={{ gridTemplateColumns: '2fr 1.5fr 1.5fr 1fr', borderBottom: '2px solid var(--panel-border)', paddingBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: 600, fontSize: '0.875rem' }}>
+            <span>User / Wallet ID</span>
+            <span>Joined Date</span>
+            <span>Total Waste Deposited</span>
+            <span style={{ textAlign: 'right' }}>Status</span>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
