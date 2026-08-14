@@ -24,6 +24,10 @@ const Settings = () => {
     // Simulate API delay
     setTimeout(() => {
       setIsSaving(false);
+      toast.success("System settings updated successfully!", {
+        position: 'top-right',
+        theme: 'dark'
+      });
     }, 1500);
   };
 
