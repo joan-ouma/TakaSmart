@@ -17,6 +17,7 @@ function App() {
   });
 
   const [transactions, setTransactions] = useState([]);
+  const prevTxCountRef = useRef(0);
 
   // Simulate real-time updates for the overall stats
   useEffect(() => {
