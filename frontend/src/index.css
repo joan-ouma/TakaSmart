@@ -367,6 +367,12 @@ body {
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4) !important;
 }
 
+
+.Toastify__toast-body {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+}
+
 /* --- MODULES & CARDS --- */
 .module-container {
   display: flex;
