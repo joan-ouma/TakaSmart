@@ -90,6 +90,21 @@ const Payouts = () => {
             <span>TKA Amount</span>
             <span style={{ textAlign: 'right' }}>Time in Queue</span>
           </div>
+          
+          {queue.length > 0 ? (
+            queue.map(tx => (
+              <div key={tx.id} className="transaction-item">
+                <span className="tx-id">{tx.id} <br/><span style={{fontSize: '0.75rem', opacity: 0.7}}>{tx.user}</span></span>
+                <span style={{ color: 'var(--text-primary)' }}>{tx.waste} kg</span>
+                <span className="tx-payout">+{tx.amount} TKA</span>
+                <span style={{ textAlign: 'right', color: 'var(--text-secondary)', fontSize: '0.875rem' }}>{tx.date}</span>
+              </div>
+            ))
+          ) : (
+            <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-secondary)' }}>
+              No pending payouts in the queue.
+            </div>
+          )}
         </div>
       </div>
     </div>
