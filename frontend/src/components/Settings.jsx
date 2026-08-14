@@ -97,6 +97,28 @@ const Settings = () => {
               <option value="Manual">Manual Trigger Only</option>
             </select>
           </div>
+
+          <div className="form-group" style={{ marginTop: '2rem' }}>
+            <label className="form-label" style={{ marginBottom: '1rem', display: 'block' }}>Danger Zone</label>
+            <label className="toggle-container">
+              <input 
+                type="checkbox" 
+                name="maintenanceMode"
+                className="toggle-input" 
+                checked={settings.maintenanceMode}
+                onChange={handleChange}
+              />
+              <div className="toggle-switch"></div>
+              <div>
+                <span style={{ color: settings.maintenanceMode ? 'var(--danger-color)' : 'var(--text-primary)', fontWeight: 600 }}>
+                  Maintenance Mode
+                </span>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', marginTop: '0.25rem' }}>
+                  Suspends all new deposits and node connections.
+                </p>
+              </div>
+            </label>
+          </div>
         </div>
         
       </div>
