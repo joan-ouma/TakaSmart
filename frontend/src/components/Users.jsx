@@ -1,0 +1,20 @@
+import React, { useState } from 'react';
+import { toast } from 'react-toastify';
+import StatCard from './StatCard';
+
+const mockUsers = [
+  { id: 'USR-001', wallet: '0x3f9...a812', joined: '2025-10-12', waste: 1250.4, status: 'Active' },
+  { id: 'USR-002', wallet: '0x7c2...b99x', joined: '2025-11-05', waste: 840.0, status: 'Active' },
+  { id: 'USR-003', wallet: '0x1a9...f44c', joined: '2026-01-20', waste: 15.2, status: 'Pending' },
+  { id: 'USR-004', wallet: '0x9d4...e111', joined: '2024-05-18', waste: 5400.8, status: 'Suspended' },
+  { id: 'USR-005', wallet: '0x5b3...c77d', joined: '2026-02-01', waste: 112.5, status: 'Active' },
+];
+
+const Users = () => {
+  return (
+    <div className="module-container">
+    </div>
+  );
+};
+
+export default Users;
