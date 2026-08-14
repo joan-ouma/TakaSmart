@@ -7,3 +7,4 @@ export { default as Weighbridges } from './Weighbridges';
 export { default as TrendsChart } from './TrendsChart';
 export { default as Payouts } from './Payouts';
 export { default as Users } from './Users';
+export { default as Settings } from './Settings';
