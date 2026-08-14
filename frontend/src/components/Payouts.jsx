@@ -73,6 +73,25 @@ const Payouts = () => {
           subtitle="Scheduled for 12:00 UTC"
         />
       </div>
+
+      <div className="glass-panel transactions-panel">
+        <div className="flex-between" style={{ marginBottom: '1.5rem' }}>
+          <h3>Pending Payout Queue</h3>
+          <span className="status-badge">
+            <div className="glow-dot" style={{ backgroundColor: queue.length > 0 ? 'var(--warning-color)' : 'var(--text-secondary)' }}></div>
+            {queue.length} Pending
+          </span>
+        </div>
+        
+        <div className="transaction-list">
+          <div className="transaction-item" style={{ borderBottom: '2px solid var(--panel-border)', paddingBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: 600, fontSize: '0.875rem' }}>
+            <span>Transaction ID</span>
+            <span>Waste Processed</span>
+            <span>TKA Amount</span>
+            <span style={{ textAlign: 'right' }}>Time in Queue</span>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
