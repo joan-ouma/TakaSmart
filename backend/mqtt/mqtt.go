@@ -1,20 +1,45 @@
 package mqtt
 
 import (
+	"errors"
 	"fmt"
+	"log"
 	"strconv"
+	"time"
+
 	mqttclient "github.com/eclipse/paho.mqtt.golang"
 	"github.com/joanouma/TakaSmart/backend/config"
-	"github.com/joanouma/TakaSmart/backend/daraja"
 	"github.com/joanouma/TakaSmart/backend/db"
-	"github.com/joanouma/TakaSmart/backend/models"
+	"github.com/joanouma/TakaSmart/backend/payouts"
 )
+
+// emptyBelowKg matches the firmware's "something is on the scale" threshold.
+const emptyBelowKg = 0.05
 
 var Client mqttclient.Client
 var appConfig *config.Config
+var settler *payouts.Settler
 
 func Connect(cfg *config.Config) error {
 	appConfig = cfg
+	settler = payouts.NewSettler(payouts.SettlerConfig{
+		Settle:       time.Duration(cfg.SettleSeconds * float64(time.Second)),
+		Tolerance:    cfg.SettleToleranceKg,
+		EmptyBelow:   emptyBelowKg,
+		SilenceLimit: time.Duration(cfg.SilenceResetSeconds * float64(time.Second)),
+	})
+
+	// Restore the armed state saved before the last shutdown. With no saved
+	// state the scale starts armed.
+	armed, err := db.GetSettlerArmed()
+	if err != nil && !errors.Is(err, db.ErrNotFound) {
+		return fmt.Errorf("failed to load weighbridge state: %w", err)
+	}
+	if errors.Is(err, db.ErrNotFound) {
+		armed = true
+	}
+	settler.Restore(armed, time.Now())
+	log.Printf("Weighbridge state restored (armed=%v)", armed)
 	opts := mqttclient.NewClientOptions()
 	opts.AddBroker(fmt.Sprintf("%s:%s", cfg.MQTTBroker, cfg.MQTTPort))
 	opts.SetClientID("takasmart_backend")
@@ -30,55 +55,49 @@ func Connect(cfg *config.Config) error {
 }
 
 var messagePubHandler mqttclient.MessageHandler = func(client mqttclient.Client, msg mqttclient.Message) {
-	fmt.Printf("Received message: %s from topic: %s\n", msg.Payload(), msg.Topic())
-	
-	weightStr := string(msg.Payload())
-	weight, err := strconv.ParseFloat(weightStr, 64)
-	if err != nil {
-		fmt.Printf("Invalid weight payload: %v\n", err)
+	if msg.Topic() != appConfig.WeightTopic {
 		return
 	}
 
-	ratePerKg := 5.0
-	amount := weight * ratePerKg
-
-	// Hardcoded fallback collector details
-	collectorID := 1
-	collectorPhone := "254700000000"
-
-	payoutReq := daraja.B2CPayoutRequest{
-		PhoneNumber: collectorPhone,
-		Amount:      amount,
+	weight, err := strconv.ParseFloat(string(msg.Payload()), 64)
+	if err != nil {
+		log.Printf("Invalid weight payload %q: %v", msg.Payload(), err)
+		return
 	}
 
-	status := "completed"
-	if err := daraja.InitiatePayout(appConfig, payoutReq); err != nil {
-		fmt.Printf("Failed to initiate payout: %v\n", err)
-		status = "failed"
+	// Only a load that has settled is paid; most readings are just part of a load in progress.
+	wasArmed := settler.Armed()
+	settled, ok := settler.Observe(weight, time.Now())
+	if !ok {
+		// Re-arming (scale cleared or went silent) must survive a restart too.
+		if settler.Armed() != wasArmed {
+			if err := db.SetSettlerArmed(settler.Armed()); err != nil {
+				log.Printf("Could not save weighbridge state: %v", err)
+			}
+		}
+		return
 	}
 
-	payout := models.Payout{
-		CollectorID: collectorID,
-		Weight:      weight,
-		Material:    "Plastic", // Default
-		Amount:      amount,
-		Status:      status,
+	// Lock the load in the database before paying, so a restart after this
+	// point cannot pay the same load again. If the lock can't be saved, don't pay
+	// and re-arm, so the load is retried on a later reading.
+	if err := db.SetSettlerArmed(false); err != nil {
+		settler.Abort()
+		log.Printf("Payout not sent: could not save weighbridge state: %v", err)
+		return
 	}
-
-	if err := db.InsertPayout(payout); err != nil {
-		fmt.Printf("Failed to insert payout record: %v\n", err)
-	} else {
-		fmt.Printf("Payout record inserted successfully for amount: %.2f\n", amount)
+	if err := payouts.Process(appConfig, settled); err != nil {
+		log.Printf("Payout skipped: %v", err)
 	}
 }
 
 var connectHandler mqttclient.OnConnectHandler = func(client mqttclient.Client) {
-	fmt.Println("Connected to MQTT broker")
-	if token := client.Subscribe("weighbridge/weight", 1, nil); token.Wait() && token.Error() != nil {
-		fmt.Printf("Failed to subscribe: %v\n", token.Error())
+	log.Println("Connected to MQTT broker")
+	if token := client.Subscribe(appConfig.WeightTopic, 1, nil); token.Wait() && token.Error() != nil {
+		log.Printf("Failed to subscribe: %v", token.Error())
 	}
 }
 
 var connectLostHandler mqttclient.ConnectionLostHandler = func(client mqttclient.Client, err error) {
-	fmt.Printf("Connection to MQTT broker lost: %v\n", err)
+	log.Printf("Connection to MQTT broker lost: %v", err)
 }

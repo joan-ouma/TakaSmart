@@ -34,8 +34,18 @@ services:
       - PORT=8080
       - DATABASE_URL=postgres://user:password@db:5432/takasmart?sslmode=disable
       - MQTT_BROKER=tcp://mqtt:1883
-      - DARAJA_KEY=sandbox
-      - DARAJA_SECRET=sandbox
+      - RATE_PER_KG=${RATE_PER_KG:-5.0}
+      - DEFAULT_MATERIAL=${DEFAULT_MATERIAL:-Plastic}
+      - DEFAULT_COLLECTOR_PHONE=${DEFAULT_COLLECTOR_PHONE:-254700000000}
+      - DEFAULT_COLLECTOR_NAME=${DEFAULT_COLLECTOR_NAME:-Default Collector}
+      - DARAJA_BASE_URL=${DARAJA_BASE_URL:-https://sandbox.safaricom.co.ke}
+      - DARAJA_KEY=${DARAJA_KEY:-}
+      - DARAJA_SECRET=${DARAJA_SECRET:-}
+      - DARAJA_SHORTCODE=${DARAJA_SHORTCODE:-}
+      - DARAJA_INITIATOR=${DARAJA_INITIATOR:-takasmart}
+      - DARAJA_SECURITY_CREDENTIAL=${DARAJA_SECURITY_CREDENTIAL:-}
+      - CALLBACK_BASE_URL=${CALLBACK_BASE_URL:-}
+      - CALLBACK_SECRET=${CALLBACK_SECRET:-}
     ports:
       - "8080:8080"
     depends_on:
