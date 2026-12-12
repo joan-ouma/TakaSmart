@@ -2,12 +2,14 @@ package main
 
 import (
 	"fmt"
+	"log"
+	"net/http"
+
 	"github.com/joanouma/TakaSmart/backend/config"
+	"github.com/joanouma/TakaSmart/backend/daraja"
 	"github.com/joanouma/TakaSmart/backend/db"
 	"github.com/joanouma/TakaSmart/backend/handlers"
 	"github.com/joanouma/TakaSmart/backend/mqtt"
-	"log"
-	"net/http"
 )
 
 // corsMiddleware adds CORS headers to responses
@@ -39,8 +41,12 @@ func main() {
 	if err := db.InitSchema(); err != nil {
 		log.Fatalf("Failed to initialize database schema: %v", err)
 	}
-	if err := db.InsertCollector("Default Collector", "254700000000"); err != nil {
-		log.Printf("Warning: Failed to insert default collector: %v", err)
+	if err := db.EnsureCollector(cfg.DefaultCollectorName, cfg.DefaultCollectorPhone); err != nil {
+		log.Printf("Warning: Failed to ensure default collector: %v", err)
+	}
+
+	if !daraja.Configured(cfg) {
+		log.Printf("Warning: Daraja B2C is not fully configured; payouts will fail until DARAJA_* and CALLBACK_BASE_URL are set")
 	}
 
 	// Initialize MQTT Client
@@ -52,6 +58,14 @@ func main() {
 	http.HandleFunc("/api/health", corsMiddleware(handlers.HealthCheck))
 	http.HandleFunc("/api/payouts", corsMiddleware(handlers.GetPayouts))
 	http.HandleFunc("/api/collectors", corsMiddleware(handlers.GetCollectors))
+
+	// Daraja callbacks, served only under the secret path (must be reachable at CALLBACK_BASE_URL)
+	if resultPath, timeoutPath := daraja.CallbackPaths(cfg); resultPath != "" {
+		http.HandleFunc(resultPath, handlers.MpesaResult)
+		http.HandleFunc(timeoutPath, handlers.MpesaTimeout)
+	} else {
+		log.Printf("Warning: CALLBACK_SECRET missing or shorter than %d characters; Daraja callbacks are disabled", daraja.MinCallbackSecretLen)
+	}
 
 	fmt.Printf("TakaSmart Backend running on port %s\n", cfg.Port)
 	if err := http.ListenAndServe(":"+cfg.Port, nil); err != nil {
