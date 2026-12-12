@@ -9,6 +9,7 @@ ScaleManager scaleManager;
 MqttManager mqttManager;
 
 unsigned long lastReadTime = 0;
+bool loadOnScale = false; // true while non-zero readings have been published and no zero sent yet
 
 void setup() {
     Serial.begin(115200);
@@ -47,6 +48,13 @@ void loop() {
         // Publish to MQTT
         if (weight > 0.05) { // Only publish if there's significant weight
             mqttManager.publishWeight(weight);
+            loadOnScale = true;
+        } else if (loadOnScale) {
+            // The load has left: send one zero so the backend can re-arm for the next load.
+            // If the broker is unreachable, keep retrying on later cycles.
+            if (mqttManager.publishWeight(0.0f)) {
+                loadOnScale = false;
+            }
         }
     }
 }

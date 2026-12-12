@@ -18,7 +18,7 @@ TakaSmart is an IoT-enabled weighbridge system designed to bridge the digital in
 
 - **Automated Weight Logging**: Smart weighbridge automatically registers exact weight without human intervention using Load Cells and HX711 Amplifiers.
 - **Algorithmic Valuation**: Cloud backend instantly calculates the payout value based on real-time market prices for specific material grades.
-- **Instant M-Pesa Payout**: Automatically triggers a Safaricom Daraja B2C API call, depositing funds directly into the waste collector's M-Pesa account.
+- **Instant M-Pesa Payout**: Automatically triggers a Safaricom Daraja B2C API call, depositing funds directly into the waste collector's M-Pesa account. Each load is paid exactly once, after its weight has held steady for a short settle period.
 - **Traceability & Reporting**: Provides recycling center managers with a live dashboard to monitor total daily tonnage, track funds, and generate automated ESG compliance reports.
 
 ##  System Architecture
@@ -32,7 +32,9 @@ The architecture is designed for high availability and tamper-proof data logging
 
 ### 2. Backend Infrastructure
 - **Microservices**: Go-based services handle core logic. An MQTT worker continuously ingests payloads from the ESP32, while a decoupled financial worker manages Daraja B2C API calls.
-- **Event Pipeline**: MQTT broker securely routes weight telemetry from the ESP32 up to the server.
+- **Load Settling**: The weighbridge publishes about once a second while anything is on the scale, so the backend's settler turns that stream into one payout per load. A load pays once its weight stays within tolerance for the settle period. The settler then locks until the scale clears, either by a zero reading or by silence past a timeout. The armed state is saved to PostgreSQL before payment, so a restart cannot pay the same load twice.
+- **Daraja Callbacks**: Payout results arrive as Daraja result callbacks. Each payout is marked completed or failed when its callback is received. Callback routes are protected by a secret path segment, since Daraja does not sign callbacks.
+- **Event Pipeline**: MQTT broker securely routes weight telemetry from the ESP32 up to the server. The firmware publishes the weight in kilograms to a single topic, and sends one `0.00` reading when the load leaves so the backend can re-arm immediately.
 - **Database**: PostgreSQL serves as the immutable ledger for collector data, transaction history, and dynamic pricing tables.
 
 ### 3. Frontend Dashboard

@@ -55,11 +55,13 @@ bool MqttManager::isConnected() {
     return client.connected();
 }
 
-void MqttManager::publishWeight(float weight) {
-    if (client.connected()) {
-        String payload = String(weight, 2);
-        client.publish(MQTT_TOPIC_WEIGHT, payload.c_str());
-        Serial.print("Published weight: ");
-        Serial.println(payload);
+bool MqttManager::publishWeight(float weight) {
+    if (!client.connected()) {
+        return false;
     }
+    String payload = String(weight, 2);
+    bool sent = client.publish(MQTT_TOPIC_WEIGHT, payload.c_str());
+    Serial.print("Published weight: ");
+    Serial.println(payload);
+    return sent;
 }

@@ -10,7 +10,7 @@ public:
     void init();
     void loop();
     bool isConnected();
-    void publishWeight(float weight);
+    bool publishWeight(float weight); // false if not sent (not connected)
 
 private:
     void setupWifi();
